@@ -19,25 +19,26 @@ Tài liệu này bám sát **Mục VII — Quy trình chấm đồ án & Gói đ
 1. **Kiểm tra Danh mục & Thêm/Sửa/Xóa + Ràng buộc:**
    - Mở **Thể loại** (`frmTheLoai`):
      - *Test lỗi trùng mã:* Nhập `TL01` $\rightarrow$ bấm **Thêm** $\rightarrow$ Phần mềm báo lỗi mã đã tồn tại.
-     - *Test thêm mới:* Nhập `TL04` / `Kỹ năng sống` $\rightarrow$ bấm **Thêm** $\rightarrow$ Thành công.
-     - *Test tìm kiếm:* Gõ `Công nghệ` (ra kết quả đẹp) và gõ `xyz999` (báo không có / lưới rỗng).
-     - *Test khóa ngoại khi xóa:* Chọn `TL01` bấm **Xóa** $\rightarrow$ Hệ thống chặn xóa vì đang có Đầu sách tham chiếu.
+     - *Test thêm mới:* Nhập `TL12` / `Tâm lý` $\rightarrow$ bấm **Thêm** $\rightarrow$ Thành công (hoặc dùng `TL13` nếu `TL12` đã có sẵn trong DB).
+     - *Test tìm kiếm:* Gõ `Tâm lý` (hoặc `Công nghệ`) ra kết quả đúng, và gõ `xyz999` (báo không có / lưới rỗng).
+     - *Test khóa ngoại khi xóa:* Chọn `TL12` (hoặc `TL01`) bấm **Xóa** $\rightarrow$ Hệ thống chặn xóa vì đang có Đầu sách tham chiếu.
+   - *(Tương tự trên `frmTacGia` với `TG11` - Nguyễn Trí Cường và `frmNXB` với `NXB11` - Nhà Xuất Bản mới nổi).*
 2. **Kiểm tra Đầu sách + Nút `...` + Tìm kiếm nâng cao + Excel (`frmDauSach`):**
-   - Nhập đầu sách mới `DS04`, bấm 3 nút `...` (`Tác giả`, `Thể loại`, `NXB`), gõ tên vào ô lọc nhanh và nhấp đúp để tự điền mã.
-   - Bấm **Tìm nâng cao** (`frmTimKiemPopup`): chọn `AND`, `Đơn giá >= 150000` $\rightarrow$ Lọc ra các đầu sách thỏa điều kiện trên `ArrayList`.
-   - Click vào từng dòng `DauSach` $\rightarrow$ Bảng **Sách** bên phải tự cập nhật các cuốn sách tương ứng (Form Main - Sub 1-N).
+   - Nhập đầu sách mới `DS11` (**Dark Nhân Tâm**, `NamXB = 2026`, `DonGia = 999000`), bấm 3 nút `...` chọn `Tác giả` (`TG11` - Nguyễn Trí Cường), `Thể loại` (`TL12` - Tâm lý), `NXB` (`NXB11` - Nhà Xuất Bản mới nổi), gõ tên vào ô lọc nhanh và nhấp đúp để tự điền mã.
+   - Bấm **Tìm nâng cao** (`frmTimKiemPopup`): chọn `AND`, `Đơn giá >= 500000` $\rightarrow$ Lọc ra **Dark Nhân Tâm** (`DS11` - `999,000 đ`) trên `ArrayList`.
+   - Click vào dòng `DS11` (**Dark Nhân Tâm**) $\rightarrow$ Bảng **Sách** bên phải tự cập nhật các cuốn sách tương ứng (`DS11_001`, `DS11_002`, `DS11_003` — Form Main - Sub 1-N).
    - Bấm **Xuất Excel** lưu file `.xlsx`.
 3. **Kiểm tra Nhập sách (`frmPhieuNhap`) $\rightarrow$ Tồn kho TĂNG:**
-   - Nhớ số lượng hiện tại của `DS01` (VD: `SoLuong = 3, SLConLai = 2`).
-   - Bấm **Tạo phiếu mới**, chọn Nhà cung cấp (`...`), Nhân viên (`...`), chọn Đầu sách `DS01` (`...`), nhập `SoLuong = 2` $\rightarrow$ `ThanhTien` và `TongTien` tự động tính.
-   - Bấm **Lưu phiếu nhập** $\rightarrow$ Quay lại `frmDauSach` kiểm tra `DS01`: `SoLuong` đã tăng lên `5`, `SLConLai` tăng lên `4`, và bên phải tự sinh thêm 2 cuốn sách mới (`S01_04`, `S01_05`)!
+   - Nhớ số lượng hiện tại của `DS11` (**Dark Nhân Tâm**) trước khi nhập (VD: `SoLuong = 0` nếu mới tạo, hoặc `3` nếu đã có).
+   - Bấm **Tạo phiếu mới** (`PN21`), chọn Nhà cung cấp (`NCC02`), Nhân viên (`NV05`), chọn Đầu sách `DS11` (`...`), nhập `SoLuong = 3` $\rightarrow$ `ThanhTien` và `TongTien` tự động tính (`2,997,000 đ`).
+   - Bấm **Lưu phiếu nhập** $\rightarrow$ Quay lại `frmDauSach` kiểm tra `DS11`: `SoLuong` tăng thêm `3`, `SLConLai` tăng thêm `3`, và bảng **Sách** bên phải tự sinh thêm 3 cuốn sách mới (`DS11_001`, `DS11_002`, `DS11_003`)!
    - Bấm **Xuất PDF** xem phiếu nhập.
 4. **Kiểm tra Mượn sách (`frmMuonTraSach`) $\rightarrow$ Tồn kho GIẢM:**
-   - Chọn Độc giả (`...`), Nhân viên, bấm **Thêm phiếu**.
-   - Chọn cuốn sách có sẵn thuộc `DS01` $\rightarrow$ bấm **Thêm sách** $\rightarrow$ Quay lại `frmDauSach`: `SLChoMuon` tăng 1, `SLConLai` giảm 1.
+   - Chọn Độc giả (`DG09`), Nhân viên (`NV01`), bấm **Thêm phiếu** (`PM21`, ngày mượn `26/11/2026`, hạn trả `03/12/2026`).
+   - Chọn cuốn sách có sẵn `DS11_001` thuộc `DS11` (**Dark Nhân Tâm**) $\rightarrow$ bấm **Thêm sách** $\rightarrow$ Quay lại `frmDauSach`: `SLChoMuon` tăng lên `1`, `SLConLai` giảm xuống `2`.
 5. **Kiểm tra Trả sách vi phạm $\rightarrow$ Lập Phiếu Phạt (`frmPhieuPhat`):**
-   - Trên `frmMuonTraSach`, chọn phiếu `PM02` (có `HanTra = 2026-11-08`, đã quá hạn so với hiện tại), bấm **Trả sách** $\rightarrow$ Hệ thống thông báo số ngày trễ và hỏi mở nhanh sang **Phiếu Phạt**.
-   - Trên `frmPhieuPhat`: Thêm chi tiết vi phạm `QD01` (trễ hạn) hoặc `QD02` (hư hỏng) hoặc `QD03` (mất sách = 100% giá bìa) $\rightarrow$ `TienPhat` và `TongTienPhat` tự tính chính xác.
+   - Trên `frmMuonTraSach`, chọn phiếu quá hạn (VD: `PM19` của `DG09` có `HanTra = 15/11/2026`, hoặc `PM20` có `HanTra = 22/11/2026`), bấm **Trả sách** $\rightarrow$ Hệ thống thông báo số ngày trễ và hỏi mở nhanh sang **Phiếu Phạt**.
+   - Trên `frmPhieuPhat` (`PP21`): Thêm chi tiết vi phạm `QD01` (trễ hạn) / `QD02` (hư hỏng) / `QD03` (mất sách = 100% giá bìa) $\rightarrow$ `TienPhat` và `TongTienPhat` tự tính chính xác (VD: `55,000 đ`), cập nhật trạng thái **Đã thanh toán**.
    - Bấm **Xuất PDF** in phiếu phạt.
 6. **Kiểm tra Tham số (`frmThamSo`) & Thống kê (`frmThongKe`):**
    - Trên `frmThamSo`: Đổi `TIEN_PHAT_MOI_NGAY` $\rightarrow$ mở `frmQuyDinhPhat` thấy `QD01` đã tự đồng bộ theo.
@@ -206,3 +207,286 @@ public List<TheLoaiDTO> timKiem(string maTheLoai, string tenTheLoai)
      - **TV2:** `DatMuonSach.razor` (Đặt mượn sách) + `DuyetMuonSach.razor` (Admin duyệt lập `PhieuMuon` & trừ tồn kho).
      - **TV3:** `QuanLyTheLoai.razor` (CRUD Thể loại) hoặc nhân bản sang `QuanLyNhaCungCap`.
      - **TV4:** Mở rộng tương tự cho `NhanVien` / `QuyDinhPhat` nếu cần tách thành 4 project riêng khi chấm cá nhân.
+
+---
+
+## PHẦN 4: CODE TẦNG `DAO` VÀ `BUS` CỦA NHÀ XUẤT BẢN & TÁC GIẢ (THEO KHUÔN MẪU `TheLoai`)
+
+### 1. Nhà xuất bản (`NXBDAO.cs` & `NXBBUS.cs`)
+
+#### Tầng `DAO` (`NXBDAO.cs`)
+```csharp
+// 1. ĐỌC DANH SÁCH (SELECT)
+public List<NXBDTO> DocDSNXB()
+{
+    List<NXBDTO> dsNXB = new List<NXBDTO>();
+    string query = "SELECT * FROM NhaXuatBan";
+    using (SqlDataReader reader = MyConnection.ExecuteReader(query))
+    {
+        while (reader.Read())
+        {
+            dsNXB.Add(new NXBDTO
+            {
+                MaNXB = reader["MaNXB"].ToString(),
+                TenNXB = reader["TenNXB"].ToString(),
+                DiaChi = reader["DiaChi"] != DBNull.Value ? reader["DiaChi"].ToString() : ""
+            });
+        }
+    }
+    return dsNXB;
+}
+
+// 2. THÊM (INSERT)
+public void Them(NXBDTO nxb)
+{
+    const string query = "INSERT INTO NhaXuatBan (MaNXB, TenNXB, DiaChi) VALUES (@MaNXB, @TenNXB, @DiaChi)";
+    SqlParameter[] parameters =
+    {
+        new SqlParameter("@MaNXB", SqlDbType.VarChar) { Value = nxb.MaNXB },
+        new SqlParameter("@TenNXB", SqlDbType.NVarChar) { Value = nxb.TenNXB },
+        new SqlParameter("@DiaChi", SqlDbType.NVarChar) { Value = nxb.DiaChi }
+    };
+    MyConnection.ExecuteNonQuery(query, parameters);
+}
+
+// 3. SỬA (UPDATE)
+public void Sua(NXBDTO nxb)
+{
+    const string query = "UPDATE NhaXuatBan SET TenNXB = @TenNXB, DiaChi = @DiaChi WHERE MaNXB = @MaNXB";
+    SqlParameter[] parameters =
+    {
+        new SqlParameter("@TenNXB", SqlDbType.NVarChar) { Value = nxb.TenNXB },
+        new SqlParameter("@DiaChi", SqlDbType.NVarChar) { Value = nxb.DiaChi },
+        new SqlParameter("@MaNXB", SqlDbType.VarChar) { Value = nxb.MaNXB }
+    };
+    if (MyConnection.ExecuteNonQuery(query, parameters) == 0)
+        throw new InvalidOperationException("Không tìm thấy nhà xuất bản cần cập nhật.");
+}
+
+// 4. XÓA (DELETE) - Bắt lỗi khóa ngoại SQL Error 547
+public void Xoa(string maNXB)
+{
+    try
+    {
+        const string query = "DELETE FROM NhaXuatBan WHERE MaNXB = @MaNXB";
+        SqlParameter[] parameters = { new SqlParameter("@MaNXB", SqlDbType.VarChar) { Value = maNXB } };
+        if (MyConnection.ExecuteNonQuery(query, parameters) == 0)
+            throw new InvalidOperationException("Không tìm thấy nhà xuất bản cần xóa.");
+    }
+    catch (SqlException ex) when (ex.Number == 547)
+    {
+        throw new InvalidOperationException("Không thể xóa vì đang được dùng trong Đầu sách.", ex);
+    }
+}
+```
+
+#### Tầng `BUS` (`NXBBUS.cs`)
+```csharp
+private readonly ArrayList danhSachNXB = new ArrayList();
+
+// 1. Đọc danh sách từ DAO và nạp vào ArrayList trên RAM
+public List<NXBDTO> DocDSNXB()
+{
+    NXBDAO dao = new NXBDAO();
+    List<NXBDTO> ds = dao.DocDSNXB();
+    danhSachNXB.Clear();
+    danhSachNXB.AddRange(ds);
+    return ds;
+}
+
+// 2. Kiểm tra trùng mã (Duyệt trên ArrayList, KHÔNG query SQL)
+public bool KiemTraTrungMa(string maNXB)
+{
+    foreach (NXBDTO item in danhSachNXB)
+    {
+        if (item.MaNXB.Equals(maNXB.Trim(), StringComparison.OrdinalIgnoreCase))
+            return true;
+    }
+    return false;
+}
+
+// 3. Thêm (Kiểm tra rỗng + trùng mã -> Gọi DAO -> Nạp lại RAM)
+public void Them(NXBDTO nxb)
+{
+    if (string.IsNullOrWhiteSpace(nxb.MaNXB) || string.IsNullOrWhiteSpace(nxb.TenNXB))
+        throw new ArgumentException("Mã và tên nhà xuất bản không được để trống.");
+    if (KiemTraTrungMa(nxb.MaNXB))
+        throw new InvalidOperationException($"Mã NXB '{nxb.MaNXB}' đã tồn tại.");
+    new NXBDAO().Them(nxb);
+    DocDSNXB();
+}
+
+// 4. Sửa & Xóa
+public void Sua(NXBDTO nxb)
+{
+    if (string.IsNullOrWhiteSpace(nxb.MaNXB) || string.IsNullOrWhiteSpace(nxb.TenNXB))
+        throw new ArgumentException("Mã và tên nhà xuất bản không được để trống.");
+    new NXBDAO().Sua(nxb);
+    DocDSNXB();
+}
+
+public void Xoa(string maNXB)
+{
+    new NXBDAO().Xoa(maNXB);
+    DocDSNXB();
+}
+
+// 5. Tìm kiếm trên ArrayList (KHÔNG chạy SELECT xuống CSDL)
+public List<NXBDTO> timKiem(string maNXB, string tenNXB)
+{
+    List<NXBDTO> ketQua = new List<NXBDTO>();
+    foreach (NXBDTO nxb in danhSachNXB)
+    {
+        if ((!string.IsNullOrEmpty(maNXB) && nxb.MaNXB.Contains(maNXB, StringComparison.OrdinalIgnoreCase)) ||
+            (!string.IsNullOrEmpty(tenNXB) && nxb.TenNXB.Contains(tenNXB, StringComparison.OrdinalIgnoreCase)))
+        {
+            ketQua.Add(nxb);
+        }
+    }
+    return ketQua;
+}
+```
+
+---
+
+### 2. Tác giả (`TacGiaDAO.cs` & `TacGiaBUS.cs`)
+
+#### Tầng `DAO` (`TacGiaDAO.cs`)
+```csharp
+// 1. ĐỌC DANH SÁCH (SELECT)
+public List<TacGiaDTO> DocDSTG()
+{
+    List<TacGiaDTO> dsTG = new List<TacGiaDTO>();
+    string query = "SELECT * FROM TacGia";
+    using (SqlDataReader reader = MyConnection.ExecuteReader(query))
+    {
+        while (reader.Read())
+        {
+            dsTG.Add(new TacGiaDTO
+            {
+                MaTG = reader["MaTG"].ToString(),
+                HoLot = reader["HoLot"].ToString(),
+                TenTG = reader["TenTG"].ToString(),
+                NgaySinh = reader["NgaySinh"] != DBNull.Value ? Convert.ToDateTime(reader["NgaySinh"]) : (DateTime?)null,
+                SDT = reader["SDT"].ToString()
+            });
+        }
+    }
+    return dsTG;
+}
+
+// 2. THÊM (INSERT)
+public void Them(TacGiaDTO tg)
+{
+    const string query = "INSERT INTO TacGia (MaTG, HoLot, TenTG, NgaySinh, SDT) VALUES (@MaTG, @HoLot, @TenTG, @NgaySinh, @SDT)";
+    SqlParameter[] parameters =
+    {
+        new SqlParameter("@MaTG", SqlDbType.VarChar) { Value = tg.MaTG },
+        new SqlParameter("@HoLot", SqlDbType.NVarChar) { Value = tg.HoLot },
+        new SqlParameter("@TenTG", SqlDbType.NVarChar) { Value = tg.TenTG },
+        new SqlParameter("@NgaySinh", SqlDbType.Date) { Value = tg.NgaySinh.HasValue ? (object)tg.NgaySinh.Value : DBNull.Value },
+        new SqlParameter("@SDT", SqlDbType.VarChar) { Value = tg.SDT }
+    };
+    MyConnection.ExecuteNonQuery(query, parameters);
+}
+
+// 3. SỬA (UPDATE)
+public void Sua(TacGiaDTO tg)
+{
+    const string query = "UPDATE TacGia SET HoLot = @HoLot, TenTG = @TenTG, NgaySinh = @NgaySinh, SDT = @SDT WHERE MaTG = @MaTG";
+    SqlParameter[] parameters =
+    {
+        new SqlParameter("@HoLot", SqlDbType.NVarChar) { Value = tg.HoLot },
+        new SqlParameter("@TenTG", SqlDbType.NVarChar) { Value = tg.TenTG },
+        new SqlParameter("@NgaySinh", SqlDbType.Date) { Value = tg.NgaySinh.HasValue ? (object)tg.NgaySinh.Value : DBNull.Value },
+        new SqlParameter("@SDT", SqlDbType.VarChar) { Value = tg.SDT },
+        new SqlParameter("@MaTG", SqlDbType.VarChar) { Value = tg.MaTG }
+    };
+    if (MyConnection.ExecuteNonQuery(query, parameters) == 0)
+        throw new InvalidOperationException("Không tìm thấy tác giả cần cập nhật.");
+}
+
+// 4. XÓA (DELETE) - Bắt lỗi khóa ngoại SQL Error 547
+public void Xoa(string maTG)
+{
+    try
+    {
+        const string query = "DELETE FROM TacGia WHERE MaTG = @MaTG";
+        SqlParameter[] parameters = { new SqlParameter("@MaTG", SqlDbType.VarChar) { Value = maTG } };
+        if (MyConnection.ExecuteNonQuery(query, parameters) == 0)
+            throw new InvalidOperationException("Không tìm thấy tác giả cần xóa.");
+    }
+    catch (SqlException ex) when (ex.Number == 547)
+    {
+        throw new InvalidOperationException("Không thể xóa vì đang được dùng trong Đầu sách.", ex);
+    }
+}
+```
+
+#### Tầng `BUS` (`TacGiaBUS.cs`)
+```csharp
+private readonly ArrayList danhSachTacGia = new ArrayList();
+
+// 1. Đọc danh sách từ DAO và nạp vào ArrayList trên RAM
+public List<TacGiaDTO> DocDSTacGia()
+{
+    TacGiaDAO dao = new TacGiaDAO();
+    List<TacGiaDTO> ds = dao.DocDSTG();
+    danhSachTacGia.Clear();
+    danhSachTacGia.AddRange(ds);
+    return ds;
+}
+
+// 2. Kiểm tra trùng mã (Duyệt trên ArrayList, KHÔNG query SQL)
+public bool KiemTraTrungMa(string maTG)
+{
+    foreach (TacGiaDTO item in danhSachTacGia)
+    {
+        if (item.MaTG.Equals(maTG.Trim(), StringComparison.OrdinalIgnoreCase))
+            return true;
+    }
+    return false;
+}
+
+// 3. Thêm (Kiểm tra rỗng + trùng mã -> Gọi DAO -> Nạp lại RAM)
+public void Them(TacGiaDTO tg)
+{
+    if (string.IsNullOrWhiteSpace(tg.MaTG) || string.IsNullOrWhiteSpace(tg.TenTG))
+        throw new ArgumentException("Mã và tên tác giả không được để trống.");
+    if (KiemTraTrungMa(tg.MaTG))
+        throw new InvalidOperationException($"Mã tác giả '{tg.MaTG}' đã tồn tại.");
+    new TacGiaDAO().Them(tg);
+    DocDSTacGia();
+}
+
+// 4. Sửa & Xóa
+public void Sua(TacGiaDTO tg)
+{
+    if (string.IsNullOrWhiteSpace(tg.MaTG) || string.IsNullOrWhiteSpace(tg.TenTG))
+        throw new ArgumentException("Mã và tên tác giả không được để trống.");
+    new TacGiaDAO().Sua(tg);
+    DocDSTacGia();
+}
+
+public void Xoa(string maTG)
+{
+    new TacGiaDAO().Xoa(maTG);
+    DocDSTacGia();
+}
+
+// 5. Tìm kiếm trên ArrayList (KHÔNG chạy SELECT xuống CSDL)
+public List<TacGiaDTO> timKiem(string maTacGia, string tenTacGia)
+{
+    List<TacGiaDTO> ketQua = new List<TacGiaDTO>();
+    foreach (TacGiaDTO tg in danhSachTacGia)
+    {
+        if ((!string.IsNullOrEmpty(maTacGia) && tg.MaTG.Contains(maTacGia, StringComparison.OrdinalIgnoreCase)) ||
+            (!string.IsNullOrEmpty(tenTacGia) && (tg.HoLot.Contains(tenTacGia, StringComparison.OrdinalIgnoreCase) ||
+                                                  tg.TenTG.Contains(tenTacGia, StringComparison.OrdinalIgnoreCase))))
+        {
+            ketQua.Add(tg);
+        }
+    }
+    return ketQua;
+}
+```
