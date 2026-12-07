@@ -1,8 +1,8 @@
 @page "/quan-ly-dau-sach"
-@using QLThuVien.Web.Data
+@using QLThuVien.Web.BUS
+@using QLThuVien.Web.DTO
 @rendermode InteractiveServer
-@inject TraCuuSachService SachService
-@inject ThuVienWebService WebService
+@inject DauSachBUS DauSachBUS
 
 <PageTitle>Quản lý Đầu sách - Thư viện SGU</PageTitle>
 
@@ -164,9 +164,9 @@
     {
         try
         {
-            dsTacGia = WebService.LayDanhMuc("TacGia");
-            dsTheLoai = WebService.LayDanhMuc("TheLoai");
-            dsNXB = WebService.LayDanhMuc("NXB");
+            dsTacGia = DauSachBUS.LayDanhMuc("TacGia");
+            dsTheLoai = DauSachBUS.LayDanhMuc("TheLoai");
+            dsNXB = DauSachBUS.LayDanhMuc("NXB");
             LamMoiForm();
             TaiDuLieu();
         }
@@ -178,14 +178,14 @@
 
     private void TaiDuLieu()
     {
-        danhSach = SachService.LayDanhSachDauSach(tuKhoa);
+        danhSach = DauSachBUS.TraCuu(tuKhoa);
     }
 
     private void ThemMoi()
     {
         try
         {
-            var res = WebService.ThemDauSach(formModel);
+            var res = DauSachBUS.Them(formModel);
             DatThongBao(res.ok, res.message);
             if (res.ok)
             {
@@ -203,7 +203,7 @@
     {
         try
         {
-            var found = WebService.LayDauSachTheoMa(maDauSach);
+            var found = DauSachBUS.LayTheoMa(maDauSach);
             if (found != null)
             {
                 formModel = found;
@@ -220,7 +220,7 @@
     {
         try
         {
-            var res = WebService.SuaDauSach(formModel);
+            var res = DauSachBUS.Sua(formModel);
             DatThongBao(res.ok, res.message);
             if (res.ok)
             {
@@ -238,7 +238,7 @@
     {
         try
         {
-            var res = WebService.XoaDauSach(maDauSach);
+            var res = DauSachBUS.Xoa(maDauSach);
             DatThongBao(res.ok, res.message);
             if (res.ok) TaiDuLieu();
         }

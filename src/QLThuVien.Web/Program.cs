@@ -1,5 +1,6 @@
+using QLThuVien.Web.BUS;
 using QLThuVien.Web.Components;
-using QLThuVien.Web.Data;
+using QLThuVien.Web.DAO;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,9 +8,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddScoped<TraCuuSachService>();
+// 3-Layer DI registration: DAO -> BUS
+builder.Services.AddScoped<DbHelper>();
+builder.Services.AddScoped<TheLoaiDAO>();
+builder.Services.AddScoped<DauSachDAO>();
+builder.Services.AddScoped<MuonSachDAO>();
 builder.Services.AddSingleton<YeuCauMuonStore>();
-builder.Services.AddScoped<ThuVienWebService>();
+
+builder.Services.AddScoped<TheLoaiBUS>();
+builder.Services.AddScoped<DauSachBUS>();
+builder.Services.AddScoped<MuonSachBUS>();
 
 var app = builder.Build();
 

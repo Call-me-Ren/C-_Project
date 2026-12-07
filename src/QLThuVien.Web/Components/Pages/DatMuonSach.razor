@@ -1,8 +1,9 @@
 @page "/dat-muon-sach"
-@using QLThuVien.Web.Data
+@using QLThuVien.Web.BUS
+@using QLThuVien.Web.DTO
 @rendermode InteractiveServer
-@inject TraCuuSachService SachService
-@inject ThuVienWebService WebService
+@inject DauSachBUS DauSachBUS
+@inject MuonSachBUS MuonSachBUS
 
 <PageTitle>Đặt mượn sách - Thư viện SGU</PageTitle>
 
@@ -139,9 +140,9 @@
     {
         try
         {
-            dsDocGia = WebService.LayDanhMuc("DocGia");
-            dsSachCon = SachService.LayDanhSachDauSach().Where(x => x.ConSach).ToList();
-            dsYeuCau = WebService.LayDanhSachYeuCauMuon();
+            dsDocGia = DauSachBUS.LayDanhMuc("DocGia");
+            dsSachCon = DauSachBUS.TraCuu().Where(x => x.ConSach).ToList();
+            dsYeuCau = MuonSachBUS.LayDanhSachYeuCau();
             if (string.IsNullOrEmpty(maDocGia)) maDocGia = dsDocGia.FirstOrDefault()?.Ma ?? string.Empty;
             if (string.IsNullOrEmpty(maDauSach)) maDauSach = dsSachCon.FirstOrDefault()?.MaDauSach ?? string.Empty;
         }
@@ -154,7 +155,7 @@
 
     private void GuiYeuCau()
     {
-        var res = WebService.GuiYeuCauMuon(maDocGia, maDauSach, ghiChu);
+        var res = MuonSachBUS.GuiYeuCau(maDocGia, maDauSach, ghiChu);
         laLoi = !res.ok;
         thongBao = res.message;
         if (res.ok)

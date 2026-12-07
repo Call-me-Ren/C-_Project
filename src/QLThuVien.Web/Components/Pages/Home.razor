@@ -1,7 +1,8 @@
 ﻿@page "/"
-@using QLThuVien.Web.Data
+@using QLThuVien.Web.BUS
+@using QLThuVien.Web.DTO
 @rendermode InteractiveServer
-@inject TraCuuSachService SachService
+@inject DauSachBUS DauSachBUS
 
 <PageTitle>Tra cứu Đầu sách - Thư viện Đại học Sài Gòn</PageTitle>
 
@@ -164,7 +165,7 @@
 
     private void TaiDuLieu()
     {
-        danhSach = SachService.LayDanhSachDauSach(tuKhoa);
+        danhSach = DauSachBUS.TraCuu(tuKhoa);
     }
 
     private void TimKiem()

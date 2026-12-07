@@ -1,7 +1,9 @@
 @page "/duyet-muon-sach"
-@using QLThuVien.Web.Data
+@using QLThuVien.Web.BUS
+@using QLThuVien.Web.DTO
 @rendermode InteractiveServer
-@inject ThuVienWebService WebService
+@inject DauSachBUS DauSachBUS
+@inject MuonSachBUS MuonSachBUS
 
 <PageTitle>Admin Duyệt mượn sách - Thư viện SGU</PageTitle>
 
@@ -133,9 +135,9 @@
     {
         try
         {
-            dsNhanVien = WebService.LayDanhMuc("NhanVien");
+            dsNhanVien = DauSachBUS.LayDanhMuc("NhanVien");
             if (string.IsNullOrEmpty(maNhanVien)) maNhanVien = dsNhanVien.FirstOrDefault()?.Ma ?? string.Empty;
-            dsYeuCau = WebService.LayDanhSachYeuCauMuon();
+            dsYeuCau = MuonSachBUS.LayDanhSachYeuCau();
         }
         catch (Exception ex)
         {
@@ -146,7 +148,7 @@
 
     private void Duyet(string maYC)
     {
-        var res = WebService.DuyetYeuCauMuon(maYC, maNhanVien);
+        var res = MuonSachBUS.DuyetYeuCau(maYC, maNhanVien);
         laLoi = !res.ok;
         thongBao = res.message;
         TaiDuLieu();
@@ -154,7 +156,7 @@
 
     private void TuChoi(string maYC)
     {
-        var res = WebService.TuChoiYeuCauMuon(maYC);
+        var res = MuonSachBUS.TuChoiYeuCau(maYC);
         laLoi = !res.ok;
         thongBao = res.message;
         TaiDuLieu();
