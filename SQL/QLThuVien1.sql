@@ -575,6 +575,17 @@ FROM (VALUES
 ) v(MaQD, TenQD, LoaiPhat, CachTinh, DonViTinh, MucPhat)
 WHERE NOT EXISTS (SELECT 1 FROM QuyDinhPhat t WHERE t.MaQD = v.MaQD);
 
+-- 14c. ThamSo (4 tham số cấu hình mặc định của thư viện)
+INSERT INTO ThamSo (MaTS, TenTS, GiaTri)
+SELECT v.MaTS, v.TenTS, v.GiaTri
+FROM (VALUES
+('SO_SACH_MUON_TOI_DA', N'Số cuốn sách tối đa mỗi lần mượn', '5'),
+('SO_NGAY_MUON_TOI_DA', N'Số ngày mượn tối đa mặc định', '7'),
+('TIEN_PHAT_MOI_NGAY', N'Tiền phạt trễ hạn mỗi ngày (VNĐ)', '5000'),
+('NAM_XB_TOI_THIEU', N'Năm xuất bản tối thiểu hợp lệ', '1900')
+) v(MaTS, TenTS, GiaTri)
+WHERE NOT EXISTS (SELECT 1 FROM ThamSo t WHERE t.MaTS = v.MaTS);
+
 -- 15. ChiTietPhieuPhat (30 dòng trên PP01..PP20)
 INSERT INTO ChiTietPhieuPhat (MaPhieuPhat, MaQD, MaSach, DonGia, SoNgayTre, GhiChu, TienPhat)
 SELECT v.MaPP, v.MaQD, v.MaSach, v.DonGia, v.SoNgayTre, v.GhiChu, v.TienPhat
